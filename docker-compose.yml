@@ -1,0 +1,6 @@
+services:
+  mirotalk-sfu:
+    image: mirotalk/sfu:latest
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
