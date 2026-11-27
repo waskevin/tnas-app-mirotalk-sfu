@@ -1,0 +1,14 @@
+{
+  "number": 49,
+  "name": "MiroTalk SFU",
+  "dual_arch": true,
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "evidence": "http_screenshot",
+  "screenshot_path": "precheck-screenshots/mirotalk-sfu/x86_64/run.png",
+  "precheck_status": "http_ok",
+  "runtime_note": "x86_64 runtime probe used JWT_KEY/JWT_SECRET and returned HTTP 200 on port 40670; MiroTalk SFU landing page screenshot captured",
+  "submission_status": "not_submitted"
+}
