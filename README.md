@@ -11,10 +11,10 @@
 ## 运行示例
 
 ```bash
-docker run -d --name mirotalk-sfu --restart unless-stopped -e TZ=Asia/Shanghai mirotalk/sfu:latest
+docker compose up -d
 ```
 
-请按上游文档配置持久化目录和端口；仓库不包含密码、令牌或私钥。
+官方 Compose 使用 3010 Web 端口及 40000-40100 WebRTC 媒体端口，并通过配置文件和 `.env` 注入运行参数。本 TOS 包将 Web 端口映射到 10048，媒体端口缩小为 40000-40020；配置文件只读挂载，密钥不写入仓库。
 
 ## 状态
 
