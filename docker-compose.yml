@@ -1,14 +1,15 @@
 services:
-  mirotalk-sfu:
-    image: mirotalk/sfu:latest
-    restart: unless-stopped
-    environment:
-      TZ: Asia/Shanghai
+  mirotalksfu:
+    image: mirotalk/sfu@sha256:30025736dcf2a0888a8964004c71981f52e2b5b4bbd49080116a271a010e98e1
     user: "1000:1000"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 35s
+    env_file:
+      - ./config/mirotalk.env
     ports:
-      - "10048:3010"
-      - "40000-40020:40000-40020/tcp"
-      - "40000-40020:40000-40020/udp"
+      - "10049:3010/tcp"
+      - "40000-40100:40000-40100/tcp"
+      - "40000-40100:40000-40100/udp"
     volumes:
-      - ./config.js:/src/app/src/config.js:ro
-      - ./.env:/src/.env:ro
+      - ./config/mirotalk.env:/src/.env:ro

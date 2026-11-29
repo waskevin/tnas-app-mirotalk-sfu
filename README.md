@@ -5,7 +5,7 @@
 ## 应用信息
 
 - 上游项目：https://sfu.mirotalk.com
-- Docker 镜像：`mirotalk/sfu:latest`
+- Docker 镜像：`mirotalk/sfu`（按官方当前镜像 digest 固定）
 - 架构：linux/amd64、linux/arm64（已通过 Docker Hub 多架构标签核验）
 
 ## 运行示例
@@ -14,7 +14,7 @@
 docker compose up -d
 ```
 
-官方 Compose 使用 3010 Web 端口及 40000-40100 WebRTC 媒体端口，并通过配置文件和 `.env` 注入运行参数。本 TOS 包将 Web 端口映射到 10048，媒体端口缩小为 40000-40020；配置文件只读挂载，密钥不写入仓库。
+本 Compose 对齐官方 `docker-compose.template.yml`，使用非 root 用户、3010 信令端口、40000-40100 媒体端口和只读环境配置；TOS 宿主端口 10049 映射到容器 3010。首次部署必须把 `config/mirotalk.env` 中的 `JWT_SECRET` 和 `API_KEY_SECRET` 换成随机长密钥；录制和 RTMP 默认关闭。该应用为实时 WebRTC 服务，未启用录制时不需要业务持久化卷。
 
 ## 状态
 

@@ -1,8 +1,8 @@
 {
   "name": "MiroTalk SFU",
   "source": "https://sfu.mirotalk.com",
-  "docker_image": "mirotalk/sfu:latest",
-  "version": "latest",
+  "docker_image": "mirotalk/sfu@sha256:30025736dcf2a0888a8964004c71981f52e2b5b4bbd49080116a271a010e98e1",
+  "version": "digest-30025736",
   "repository": "https://github.com/waskevin/tnas-app-mirotalk-sfu",
   "architectures": [
     "linux/amd64",
